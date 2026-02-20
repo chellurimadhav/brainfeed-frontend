@@ -1,7 +1,7 @@
 import { Outlet, Link, useNavigate } from "react-router-dom";
 import { useAdmin } from "@/context/AdminContext";
 import { useEffect } from "react";
-import { Newspaper, BookOpen, PlusCircle, LogOut } from "lucide-react";
+import { Newspaper, BookOpen, PlusCircle, LogOut, List, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const AdminLayout = () => {
@@ -45,6 +45,23 @@ const AdminLayout = () => {
             <BookOpen className="h-4 w-4" />
             Blog posts
           </Link>
+          <div className="pt-2 mt-2 border-t border-border/60">
+            <p className="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">Pages</p>
+            <Link
+              to="/admin/pages"
+              className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:bg-accent/10 hover:text-accent transition-colors"
+            >
+              <List className="h-4 w-4" />
+              All Pages
+            </Link>
+            <Link
+              to="/admin/pages/new"
+              className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-accent hover:bg-accent/10 transition-colors"
+            >
+              <Plus className="h-4 w-4" />
+              Add Page
+            </Link>
+          </div>
           <div className="pt-2 mt-2 border-t border-border/60">
             <Link
               to="/admin/posts/new?type=news"

@@ -24,6 +24,9 @@ import AdminLogin from "./pages/admin/AdminLogin";
 import AdminLayout from "./pages/admin/AdminLayout";
 import AdminPostList from "./pages/admin/AdminPostList";
 import AdminPostForm from "./pages/admin/AdminPostForm";
+import AdminPageList from "./pages/admin/AdminPageList";
+import AdminPageForm from "./pages/admin/AdminPageForm";
+import PageView from "./pages/PageView";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -59,6 +62,12 @@ const App = () => (
                   <Route path="new" element={<AdminPostForm />} />
                   <Route path=":id/edit" element={<AdminPostForm />} />
                 </Route>
+                <Route path="/admin/pages" element={<AdminLayout />}>
+                  <Route index element={<AdminPageList />} />
+                  <Route path="new" element={<AdminPageForm />} />
+                  <Route path=":id/edit" element={<AdminPageForm />} />
+                </Route>
+                <Route path="/page/:slug" element={<PageView />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
